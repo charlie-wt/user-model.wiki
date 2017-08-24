@@ -1,5 +1,4 @@
-#### **importer**
-Contains a bunch of functions to import various things from JSON or csv files where appropriate.
+#### The importer module contains a bunch of functions to import various things from JSON or csv files where appropriate.
 
 ```python
 story_from_json(filename, prnt=False)
