@@ -1,0 +1,53 @@
+#### **importer**
+Contains a bunch of functions to import various things from JSON or csv files where appropriate.
+
+```python
+story_from_json(filename, prnt=False)
+```
+Imports a story in JSON format from the specified file. 
+
+```python
+path_events_from_json(filename, story=None, legacy=False, prnt=False)
+```
+Gets all the `logEvents` from a user log JSON file that pertain to moving between pages, and returns them. This may be preferable to `path_pages_from_json` since this format retains the time at which each page was visited, but in most cases `path_pages_from_json` or `filtered_paths_from_json` would be preferred.
+
+If `story` is specified, only events from the given story are returned. Otherwise, all events from ever story are returned.
+
+Setting `legacy` to `True` allows importing of logs in the old format.
+
+```python
+path_pages_from_json(filename, story, legacy=False, prnt=False)
+```
+Similar to `path_events_from_json`, but returns a list of `Page` objects instead of `logEvents`. Returns a `paths_per_reading` dictionary, which is useful to other functions.
+
+`story` must be specified here, in order to generate `Page` objects.
+
+```python
+filtered_paths_from_json(filename, story, legacy=False, prnt=False)
+```
+Returns a `paths_per_reading` dictionary from the specified file, but first attempts to filter out any impossible or demo-mode readings. This uses the default maximum walkspeed of 5 metres per second, but if you want to change this you'll have to use `path_events_from_json` then pipe the output through `analyser.filter_readings` (described elsewhere).
+
+```python
+cache_from_csv(filename, prnt=False)
+```
+Loads in a cache from a `.csv` file as exported by `exporter.cache_to_csv`. Useful for not having to calculate heuristics every time the program is run.
+
+```python
+cache_from_json(filename, prnt=False)
+```
+Similar to above, but uses the JSON format.
+
+```python
+stores_from_csv(filename, prnt=False)
+```
+Similar to `cache_from_csv`, but reads in stores (as output by `traverse` or `traverse_log`).
+
+```python
+stores_from_json(filename, prnt=False)
+```
+Similar to above, but uses the JSON format.
+
+```python
+merge_paths_per_readings(ppr1, ppr2)
+```
+Takes two `paths_per_reading` dictionaries (as output by `path_pages_from_json` or `filtered_paths_from_json`) and merges them into one. Useful if you have old & new logs you wish to analyse together.
