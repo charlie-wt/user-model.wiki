@@ -90,3 +90,11 @@ This will show the main three metrics used to compare logs and simulation.
 show_all(story, ppr=None, stores=None, sim_store=None, log_store=None, ranker=None, cache=None)
 ```
 This will show every component together.
+
+___
+#### auxiliary & helper functions
+
+```python
+hide_graph_stuff(ax)
+```
+Hides axis label and ticks from a subplot, for the non-graph components.
