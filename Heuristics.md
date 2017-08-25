@@ -8,13 +8,13 @@ distance(page, user, story, cache=None)
 Straight line, 'as the crow flies' distance between the user and the page, in metres.
 If the page has no location, this distance will be 0.
 
-> visits
+##### visits
 ```python
 visits(page, user, story=None, cache=None)
 ```
 The number of times a page has been visited already in the current reading.
 
-> walk_dist
+##### walk_dist
 ```python
 walk_dist(page, user, story, cache=None)
 ```
@@ -22,20 +22,20 @@ Walking distance between the user and the page as calculated by the OSRM routing
 If the page has no location, this distance will be 0.
 Note: using this heuristic requires that an OSRM HTTP server be running at `localhost:5000`.
 
-> altitude
+##### altitude
 ```python
 altitude(page, user, story, cache=None)
 ```
 The altitude of a page's location in metres.
 
-> points_of_interest
+##### points_of_interest
 ```python
 points_of_interest(page, user, story, cache=None)
 ```
 The number of points of interest in a 100 metre radius around the page.
 The criteria for what is a 'point of interest' can be found (or changed) in the mapping module, and are a subset of [OpenStreetMap's 'Map Features'](http://wiki.openstreetmap.org/wiki/Map_Features).
 
-> mentioned
+##### mentioned
 ```python
 mentioned(page, user, story, cache=None)
 ```
