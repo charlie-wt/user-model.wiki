@@ -1,4 +1,4 @@
-#### The analyser module contains several functions that can be used to analyse stories, logged readings and simulations.
+### The analyser module contains several functions that can be used to analyse stories, logged readings and simulations.
 
 ```python
 compare_paths(story, store1, store2, prnt=False)
