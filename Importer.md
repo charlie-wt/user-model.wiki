@@ -1,4 +1,4 @@
-#### The importer module contains a bunch of functions to import various things from JSON or csv files where appropriate.
+### The importer module contains a bunch of functions to import various things from JSON or csv files where appropriate.
 
 ##### story from json
 ```python
