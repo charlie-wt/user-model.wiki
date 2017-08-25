@@ -64,3 +64,16 @@ Compares how the output of a given ranker function compares with the popularity 
 Takes a `paths_per_reading` dictionary and a ranker function. Then, steps through each reading and at each point, find out the ranking of the page that was chosen most in the logs. A result of 0 means the ranker was more accurate. A higher result would mean it was less so.
 
 Returns a list, where the number at each index represents the proportion of times the page most taken in the logs had this ranking (for instance, if `results[0]` is 0.5, that means half the time, the page most taken in the logs was also given the best ranking by the ranker function. If `results[1]` is 0.2, then 20% of the time the page most taken in the logs was given the second highest ranking by the ranker function and so on).
+
+___
+#### auxiliary & helper functions
+
+```python
+levenshtein(s1, s2)
+```
+Computes the Levenshtein Distance (aka edit distance) between two strings.
+
+```python
+levenshtein_similarity(s1, s2)
+```
+Also gets the edit distance between two strings, but returns a result that represents the degree of similarity instead of the degree of distance.
