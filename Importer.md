@@ -63,8 +63,10 @@ Takes two `paths_per_reading` dictionaries (as output by `path_pages_from_json` 
 ___
 #### auxiliary & helper functions
 
+##### other things from json
 `page_from_json(json)`, `function_from_json(json)`, `condition_from_json(json)` and `location_from_json(json)` are all used by `story_from_json` to create objects for the different components from a story. They each take a dictionary representing the json, and don't read files. `log_event_from_json(json, legacy=False)` is used by `path_events_from_json` for a similar purpose.
 
+##### num
 ```python
 num(string)
 ```
