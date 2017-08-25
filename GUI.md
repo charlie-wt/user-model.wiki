@@ -5,7 +5,7 @@ For each main GUI component, there is a function to create a window and display 
 
 There are four main GUI components that can be drawn:
 
-> Visit Proportions
+##### Visit Proportions
 
 This is a bar chart showing how many times per reading each page was taken. The pages can be sorted either in the order they appear in the story's json file, or by number of visits (from high to low). You can either use readings from a simulation, from logged readings, or from both (stacked on the same chart).
 
@@ -21,7 +21,7 @@ visit_proportions_plot(ax, story, sim_store=None, ppr=None, sort='')
 ```
 Where `ax` is the matplotlib subplot you wish to use to store this plot.
 
-> Text Info
+##### Text Info
 
 Some basic textual info on a story:
 - Number of readings
@@ -42,7 +42,7 @@ text_info_plot(ax, story, ppr=None, stores=None, sim_store=None, ranker=None, ca
 ```
 Where `ax` is the matplotlib subplot you wish to use to store this plot.
 
-> Path Comparison
+##### Path Comparison
 
 Two side-by-side lists of pages visited in two readings (usually a simulation and a log-based reading), for comparison. A numerical score of path similarity is also displayed.
 
@@ -57,7 +57,7 @@ path_comparison_plot(ax, story, sim_store, log_store)
 ```
 Where `ax` is the matplotlib subplot you wish to use to store this plot.
 
-> Ranker Measure
+##### Ranker Measure
 
 A bar chart showing for rankings given by a ranker function (0 = best, going upwards), how many times was a page with this ranking chosen most in the logs?
 Generally speaking, more weighting towards 0 means a more accurate ranker.
@@ -77,14 +77,14 @@ Where `ax` is the matplotlib subplot you wish to use to store this plot.
 #### Composites
 There are two functions which can be used to draw many of these components together in a window.
 
-> Show Main Three
+##### Show Main Three
 
 ```python
 show_main_three(story, ppr, stores, sim_store, log_store, ranker, cache=None)
 ```
 This will show the main three metrics used to compare logs and simulation.
 
-> Show All
+##### Show All
 
 ```python
 show_all(story, ppr=None, stores=None, sim_store=None, log_store=None, ranker=None, cache=None)
