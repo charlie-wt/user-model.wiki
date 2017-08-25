@@ -14,7 +14,7 @@ visits(page, user, story=None, cache=None)
 ```
 The number of times a page has been visited already in the current reading.
 
-##### walk_dist
+##### walk dist
 ```python
 walk_dist(page, user, story, cache=None)
 ```
@@ -28,7 +28,7 @@ altitude(page, user, story, cache=None)
 ```
 The altitude of a page's location in metres.
 
-##### points_of_interest
+##### points of interest
 ```python
 points_of_interest(page, user, story, cache=None)
 ```
