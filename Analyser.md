@@ -1,37 +1,44 @@
-### The analyser module contains several functions that can be used to analyse stories, logged readings and simulations.
+#### The analyser module contains several functions that can be used to analyse stories, logged readings and simulations.
 
+##### compare paths
 ```python
 compare_paths(story, store1, store2, prnt=False)
 ```
 Takes two stores (as output by `traverse` or `traverse_log`) and finds the edit distance between the pages taken to get a metric of difference.
 
+##### path similarity
 ```python
 path_similarity(story, store1, store2, prnt=False)
 ```
 Similar to `compare_paths`, but uses the edit distance to find the degree of similarity between two stores.
 
+##### page visits
 ```python
 page_visits(story, stores, prnt=False)
 ```
 Finds how many times each page was visited, for a number of readings.
 Note: this function returns a *total count*. If you want to find the number of visits *per reading*, you would need to then divide the result of this function by `len(stores)`.
 
+##### most visited
 ```python
 most_visited(story, stores, prnt=False)
 ```
 Similar to `page_visits`, but returns a list of tuples containing `(page, proportion_of_visits_to_this_page)` that is ordered by the number of visits from high to low.
 
+##### log most visited
 ```python
 log_most_visited(story, ppr, prnt=False)
 ```
 Similar to `most_visited`, but takes a `paths_per_reading` dictionary instead of a `store` from a traversal.
 
+##### get unreachables
 ```python
 get_unreachables(story, stores=None, cache=None, prnt=False)
 ```
 Tries to find any unreachable pages in the story from a number of readings. If `stores` is not specified, 150 random traversals will be done.
 Returns a list of the unreached pages.
 
+##### distance travelled
 ```python
 distance_travelled(story, stores, prnt=False)
 ```
@@ -42,11 +49,13 @@ distances = analyser.distance_travelled(story, stores)
 average_distance = sum(distances)/len(distances)
 ```
 
+##### branching factor
 ```python
 branching_factor(story, stores, prnt=False)
 ```
 Uses a bunch of readings to determine the *branching factor* of a story; that is, the average number of options from each page.
 
+##### filter readings
 ```python
 filter_readings(story, epr, max_metres_per_second=5, legacy=False, prnt=False)
 ```
@@ -56,6 +65,7 @@ The `max_metres_per_second` defines the maximum walking speed willing to be take
 
 It is recommended to use `importer.filtered_paths_from_json` instead of this to import and filter the readings in one step.
 
+##### measure ranker
 ```python
 measure_ranker(story, ppr, ranker, cache=None, prnt=False)
 ```
@@ -68,11 +78,13 @@ Returns a list, where the number at each index represents the proportion of time
 ___
 #### auxiliary & helper functions
 
+##### levenshtein
 ```python
 levenshtein(s1, s2)
 ```
 Computes the Levenshtein Distance (aka edit distance) between two strings.
 
+##### levenshtein similarity
 ```python
 levenshtein_similarity(s1, s2)
 ```
