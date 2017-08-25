@@ -1,7 +1,7 @@
 ### The heuristics module contains functions that calculate information based on pages.
 They functions are only really used by ranker functions, so you probably won't need to interact directly with them unless you want to define new rankers.
 
-> distance
+##### distance
 ```python
 distance(page, user, story, cache=None)
 ```
