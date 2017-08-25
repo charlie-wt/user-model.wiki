@@ -5,7 +5,7 @@ Welcome to the user-model wiki!
 - [Analyser](https://github.com/charlie-wt/user-model/wiki/Analyser)
 - [Decider](https://github.com/charlie-wt/user-model/wiki/Decider)
 - [GUI](https://github.com/charlie-wt/user-model/wiki/GUI)
-- [Heuristicshttps://github.com/charlie-wt/user-model/wiki/Heuristics)
+- [Heuristics](https://github.com/charlie-wt/user-model/wiki/Heuristics)
 - [Importer](https://github.com/charlie-wt/user-model/wiki/Importer)
 - [Ls](https://github.com/charlie-wt/user-model/wiki/Ls)
 
