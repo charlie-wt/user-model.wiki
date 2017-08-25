@@ -1,0 +1,66 @@
+#### The analyser module contains several functions that can be used to analyse stories, logged readings and simulations.
+
+```python
+compare_paths(story, store1, store2, prnt=False)
+```
+Takes two stores (as output by `traverse` or `traverse_log`) and finds the edit distance between the pages taken to get a metric of difference.
+
+```python
+path_similarity(story, store1, store2, prnt=False)
+```
+Similar to `compare_paths`, but uses the edit distance to find the degree of similarity between two stores.
+
+```python
+page_visits(story, stores, prnt=False)
+```
+Finds how many times each page was visited, for a number of readings.
+Note: this function returns a *total count*. If you want to find the number of visits *per reading*, you would need to then divide the result of this function by `len(stores)`.
+
+```python
+most_visited(story, stores, prnt=False)
+```
+Similar to `page_visits`, but returns a list of tuples containing `(page, proportion_of_visits_to_this_page)` that is ordered by the number of visits from high to low.
+
+```python
+log_most_visited(story, ppr, prnt=False)
+```
+Similar to `most_visited`, but takes a `paths_per_reading` dictionary instead of a `store` from a traversal.
+
+```python
+get_unreachables(story, stores=None, cache=None, prnt=False)
+```
+Tries to find any unreachable pages in the story from a number of readings. If `stores` is not specified, 150 random traversals will be done.
+Returns a list of the unreached pages.
+
+```python
+distance_travelled(story, stores, prnt=False)
+```
+Returns a list of the distance travelled (in metres) for each reading in `stores`.
+To get the average distance travelled per reading, you would then have to do:
+```python
+distances = analyser.distance_travelled(story, stores)
+average_distance = sum(distances)/len(distances)
+```
+
+```python
+branching_factor(story, stores, prnt=False)
+```
+Uses a bunch of readings to determine the *branching factor* of a story; that is, the average number of options from each page.
+
+```python
+filter_readings(story, epr, max_metres_per_second=5, legacy=False, prnt=False)
+```
+Takes in an `events_per_reading` dictionary (as returned by `importer.path_events_from_json`), tries to filter out any readings that are invalid or may be done in demo mode, and returns a `paths_per_reading` dictionary (as would be returned by `importer.path_pages_from_json`.
+
+The `max_metres_per_second` defines the maximum walking speed willing to be taken as a real reading. `legacy` should be set to true if the readings were taken from a log in the old ('card'-based) format.
+
+It is recommended to use `importer.filtered_paths_from_json` instead of this to import and filter the readings in one step.
+
+```python
+measure_ranker(story, ppr, ranker, cache=None, prnt=False)
+```
+Compares how the output of a given ranker function compares with the popularity of options taken in the logs.
+
+Takes a `paths_per_reading` dictionary and a ranker function. Then, steps through each reading and at each point, find out the ranking of the page that was chosen most in the logs. A result of 0 means the ranker was more accurate. A higher result would mean it was less so.
+
+Returns a list, where the number at each index represents the proportion of times the page most taken in the logs had this ranking (for instance, if `results[0]` is 0.5, that means half the time, the page most taken in the logs was also given the best ranking by the ranker function. If `results[1]` is 0.2, then 20% of the time the page most taken in the logs was given the second highest ranking by the ranker function and so on).
