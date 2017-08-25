@@ -1,4 +1,4 @@
-#### ls is a very small module used mostly internally, supplying just a few small functions for using lists with ease.
+### ls is a very small module used mostly internally, supplying just a few small functions for using lists with ease.
 
 ##### get
 ```python
