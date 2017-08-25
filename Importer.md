@@ -1,4 +1,4 @@
-#### The importer module contains a bunch of functions to import various things from JSON or csv files where appropriate.
+### The importer module contains a bunch of functions to import various things from JSON or csv files where appropriate.
 
 ```python
 story_from_json(filename, prnt=False)
@@ -50,3 +50,13 @@ Similar to above, but uses the JSON format.
 merge_paths_per_readings(ppr1, ppr2)
 ```
 Takes two `paths_per_reading` dictionaries (as output by `path_pages_from_json` or `filtered_paths_from_json`) and merges them into one. Useful if you have old & new logs you wish to analyse together.
+
+___
+#### auxiliary & helper functions
+
+`page_from_json(json)`, `function_from_json(json)`, `condition_from_json(json)` and `location_from_json(json)` are all used by `story_from_json` to create objects for the different components from a story. They each take a dictionary representing the json, and don't read files. `log_event_from_json(json, legacy=False)` is used by `path_events_from_json` for a similar purpose.
+
+```python
+num(string)
+```
+Takes a string and returns its number (`int` or `float`) representation where applicable, but returns the string if it can't.
