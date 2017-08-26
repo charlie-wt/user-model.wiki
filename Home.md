@@ -7,6 +7,8 @@ Welcome to the user-model wiki!
 - [GUI](https://github.com/charlie-wt/user-model/wiki/GUI)
 - [Heuristics](https://github.com/charlie-wt/user-model/wiki/Heuristics)
 - [Importer](https://github.com/charlie-wt/user-model/wiki/Importer)
-- [Ls](https://github.com/charlie-wt/user-model/wiki/Ls)
+- [LS](https://github.com/charlie-wt/user-model/wiki/LS)
+- [Mapping](https://github.com/charlie-wt/user-model/wiki/Mapping)
+- [ML](https://github.com/charlie-wt/user-model/wiki/ML)
 
 ...
