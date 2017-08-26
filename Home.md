@@ -1,14 +1,19 @@
 Welcome to the user-model wiki!
 
-#### **Modules**
+### **Modules you'll probably have to use directly**
 
 - [Analyser](https://github.com/charlie-wt/user-model/wiki/Analyser)
 - [Decider](https://github.com/charlie-wt/user-model/wiki/Decider)
+- Exporter
 - [GUI](https://github.com/charlie-wt/user-model/wiki/GUI)
-- [Heuristics](https://github.com/charlie-wt/user-model/wiki/Heuristics)
 - [Importer](https://github.com/charlie-wt/user-model/wiki/Importer)
+- [ML](https://github.com/charlie-wt/user-model/wiki/ML)
+- Ranker
+- Traverser
+
+### **Modules you probably won't have to use directly**
+- [Heuristics](https://github.com/charlie-wt/user-model/wiki/Heuristics)
 - [LS](https://github.com/charlie-wt/user-model/wiki/LS)
 - [Mapping](https://github.com/charlie-wt/user-model/wiki/Mapping)
-- [ML](https://github.com/charlie-wt/user-model/wiki/ML)
-
-...
+- Printer
+- Record
