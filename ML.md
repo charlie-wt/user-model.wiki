@@ -24,7 +24,7 @@ linreg(story, ppr, cache=None, learning_rate=0.01, epochs=25, batch_size=None, n
 ```
 Generates a linear regression model, where the output for an input represents the confidence the page will be chosen.
 
-The parameters and their meanings are identical to that of logreg.
+The parameters and their meanings are identical to that of `logreg`.
 
 ##### nn
 ```python
