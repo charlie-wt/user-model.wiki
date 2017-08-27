@@ -1,0 +1,96 @@
+### The ranker module contains the main decision-making process for doing simulated readings.
+It contains a number of functions, each of which takes a list of visible pages (as well as information on the user and story), and outputs a dictionary of scores on how 'desirable' a page is. This is then passed on to a decider function to make a choice on which page to go to.
+
+These functions are made to be given to `traverser.traverse`, though you could define your own (though it would need to have the same parameters).
+
+##### rand
+```python
+rand(user, story, pages, cache=None)
+```
+Gives an equal score to every page.
+
+##### dist
+```python
+dist(user, story, pages, cache=None)
+```
+Gives a higher score to closer pages to the user, in a straight line.
+
+  ##### walk dist
+```python
+walk_dist(user, story, pages, cache=None)
+```
+Gives a higher score to closer pages to the user, via roads using the OSRM routing engine.
+*Note:* In order to use this ranker, an OSRM HTTP server must be running at `localhost:5000`. The [`osrm-py`](https://pypi.python.org/pypi/osrm-py/0.4) python module must also be installed.
+
+##### visits
+```python
+visits(user, story, pages, cache=None)
+```
+Gives a higher score to pages that have been visited less already in the current reading.
+
+##### alt
+```python
+alt(user, story, pages, cache=None)
+```
+Gives a higher score to pages with a lower altitude.
+*Note:* In order to use this ranker, the ['SRTM.py'](pypi.python.org/pypi/SRTM.py) module must be installed.
+
+##### poi
+```python
+poi(user, story, pages, cache=None)
+```
+Gives a higher score to pages surrounded by more points of interest.
+
+##### mentioned
+```python
+mentioned(user, story, pages, cache=None)
+```
+Gives a higher score to pages with titles mentioned more by the title & text of the current page.
+
+##### logreg
+```python
+logreg(user, story, pages, cache=None)
+```
+Uses a logistic regression model to give scores to pages, based on almost every heuristic and ranker.
+*Note:* In order to use this ranker, you must first run `ml.logreg` to train a logistic regression and assign the result to `ranker.reg`.
+
+##### linreg
+```python
+linreg(user, story, pages, cache=None)
+```
+Uses a linear regression model to give scores to pages, based on almost every heuristic and ranker.
+*Note:* In order to use this ranker, you must first run `ml.linreg` to train a linear regression and assign the result to `ranker.reg`.
+
+##### nn
+```python
+nn(user, story, pages, cache=None)
+```
+Uses a neural network model to give scores to pages, based on almost every heuristic and ranker.
+*Note:* In order to use this ranker, you must first run `ml.nn` to train a neural network and assign the result to `ranker.net`.
+
+___
+#### auxiliary & helper functions
+
+##### rank_by
+```python
+rank_by(heuristic, inverse=False, no_loop=False)
+```
+Outputs a function that ranks pages according to the output of `heuristic`.
+
+The `heuristic` function must have the parameters `page`, `user`, `story` and `cache`.
+
+If `inverse` is `True`, pages with a *higher* output from `heuristic` will be given a better ranking (such as with `poi`; *more* points of interest is better). If it is `False`, pages with a *lower* output from `heuristic` will be given a better ranking (such as with `dist`; *less* distance to the user is better).
+
+Setting `no loop` to `True` applies an extra filter to the ranking function, which eliminates pages already visited.
+
+##### _net
+```python
+_net(x, w, b)
+```
+Is the actual neural net used by the `nn` ranker.
+
+`x` is the array of inputs, as output by `ml.make_input`.
+
+`w` is the weight array of the network (signifying the weight of each neuron).
+
+`b` is the bias array of the network.
