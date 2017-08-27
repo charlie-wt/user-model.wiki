@@ -77,6 +77,8 @@ rank_by(heuristic, inverse=False, no_loop=False)
 ```
 Outputs a function that ranks pages according to the output of `heuristic`.
 
+If you define a new heuristic function for pages, this can be an easy way to make a ranker out of it.
+
 The `heuristic` function must have the parameters `page`, `user`, `story` and `cache`.
 
 If `inverse` is `True`, pages with a *higher* output from `heuristic` will be given a better ranking (such as with `poi`; *more* points of interest is better). If it is `False`, pages with a *lower* output from `heuristic` will be given a better ranking (such as with `dist`; *less* distance to the user is better).
