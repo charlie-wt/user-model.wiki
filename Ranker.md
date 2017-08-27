@@ -1,6 +1,8 @@
 ### The ranker module contains the main decision-making process for doing simulated readings.
 It contains a number of functions, each of which takes a list of visible pages (as well as information on the user and story), and outputs a dictionary of scores on how 'desirable' a page is. This is then passed on to a decider function to make a choice on which page to go to.
 
+The scores given to pages *must* add up to 1, meaning they can represent the probabilities of choosing each page (if given to `dc.rand`).
+
 These functions are made to be given to `traverser.traverse`, though you could define your own (though it would need to have the same parameters).
 
 ##### rand
