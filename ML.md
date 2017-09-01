@@ -30,7 +30,7 @@ The parameters and their meanings are identical to that of `logreg`.
 
 ##### nn
 ```python
-nn(ppr, cache=None, learning_rate=0.01, epochs=100, batch_size=None, num_hidden_layers=2, hidden_layer_size=5, num_folds=1, train_prop=0.9, convergence_threshold=0.0001, exclude_poi=False, prnt=False)
+nn(ppr, cache=None, learning_rate=0.01, epochs=100, batch_size=None, num_hidden_layers=5, hidden_layer_size=5, num_folds=1, train_prop=0.9, convergence_threshold=0.0001, exclude_poi=False, prnt=False)
 ```
 Trains a feedforward neural network on the model, using [ReLU](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) activation and the [Adam](https://arxiv.org/abs/1412.6980v8) optimizer.
 
