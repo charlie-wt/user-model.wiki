@@ -59,7 +59,7 @@ Uses a bunch of readings to determine the *branching factor* of a story; that is
 ```python
 filter_readings(epr, speed_threshold=5, legacy=False, demo_mode=False, prnt=False)
 ```
-Takes in an `events_per_reading` dictionary (as returned by `importer.path_events_from_json`), tries to filter out any readings that are invalid or may have been done/not done in demo mode, and returns a `paths_per_reading` dictionary (as would be returned by `importer.path_pages_from_json`.
+Takes in an `events_per_reading` dictionary (as returned by `importer.path_events_from_json`), tries to filter out any readings that are invalid or may have been done/not done in demo mode, and returns a `paths_per_reading` dictionary (as would be returned by `importer.path_pages_from_json`).
 
 The `speed_threshold` defines the maximum walking speed willing to be taken as a real reading, in metres per second.
 
