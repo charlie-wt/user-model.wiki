@@ -25,7 +25,7 @@ Setting `legacy` to `True` allows importing of logs in the old format.
 The events are returned as a dictionary, in the following format:
 ```python
 events_per_reading = {
-	Reading1: [LogEvent1, LogEvent2, ..., LogEventN],
+    Reading1: [LogEvent1, LogEvent2, ..., LogEventN],
     Reading2: [LogEvent1, LogEvent2, ..., LogEventN],
 }
 ```
