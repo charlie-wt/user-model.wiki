@@ -3,6 +3,7 @@ Welcome to the user-model wiki!
 ### **Modules you'll probably have to use directly**
 
 - [Analyser](https://github.com/charlie-wt/user-model/wiki/Analyser)
+- [Cache](https://github.com/charlie-wt/user-model/wiki/Cache)
 - [Decider](https://github.com/charlie-wt/user-model/wiki/Decider)
 - [Exporter](https://github.com/charlie-wt/user-model/wiki/Exporter)
 - [GUI](https://github.com/charlie-wt/user-model/wiki/GUI)
