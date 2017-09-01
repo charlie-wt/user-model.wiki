@@ -10,9 +10,9 @@ When performing a simulated reading (or many) with `traverser.traverse`, simply 
 
 #### using a machine learning ranker
 The machine learning based rankers (`linreg`, `logreg` & `nn`) require an extra step: first, you must call the corresponding function in the `ml` module to traing the model.
-- ['ml.linreg'](https://github.com/charlie-wt/user-model/wiki/ML#linreg) for a 'linreg' ranker.
-- ['ml.logreg'](https://github.com/charlie-wt/user-model/wiki/ML#logreg) for a 'logreg' ranker.
-- ['ml.nn'](https://github.com/charlie-wt/user-model/wiki/ML#nn) for an 'nn' ranker.
+- [`ml.linreg`](https://github.com/charlie-wt/user-model/wiki/ML#linreg) for a `linreg` ranker.
+- [`ml.logreg`](https://github.com/charlie-wt/user-model/wiki/ML#logreg) for a `logreg` ranker.
+- [`ml.nn`](https://github.com/charlie-wt/user-model/wiki/ML#nn) for an `nn` ranker.
 
 #### using manually created weights in a machine learning ranker
 There is a `manual_heuristics` variable in the `ranker` module, filled with manually tuned heuristic weights for use by the linear regression ranker `linreg`. However, you can change these values or create your own. The format is:
