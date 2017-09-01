@@ -9,7 +9,7 @@ ___
 When performing a simulated reading (or many) with `traverser.traverse`, simply set the `ranker` argument to your ranker of choice from this module.
 
 #### using a machine learning ranker
-The machine learning based rankers (`linreg`, `logreg` & `nn`) require an extra step: first, you must call the corresponding function in the `ml` module to traing the model.
+The machine learning based rankers (`linreg`, `logreg` & `nn`) require an extra step: first, you must call the corresponding function in the `ml` module to train the model.
 - [`ml.linreg`](https://github.com/charlie-wt/user-model/wiki/ML#linreg) for a `linreg` ranker.
 - [`ml.logreg`](https://github.com/charlie-wt/user-model/wiki/ML#logreg) for a `logreg` ranker.
 - [`ml.nn`](https://github.com/charlie-wt/user-model/wiki/ML#nn) for an `nn` ranker.
