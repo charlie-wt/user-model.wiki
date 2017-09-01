@@ -6,7 +6,7 @@ The scores given to pages *must* add up to 1, meaning they can represent the pro
 These functions are made to be given to `traverser.traverse`, though you could define your own (though it would need to have the same parameters).
 ___
 #### using a ranker in a traversal
-When performing a simulated reading (or many) with `traverser.traverse`, simply set the `ranker` argument to your ranker of choice from this file.
+When performing a simulated reading (or many) with `traverser.traverse`, simply set the `ranker` argument to your ranker of choice from this module.
 
 #### using a machine learning ranker
 The machine learning based rankers (`linreg`, `logreg` & `nn`) require an extra step: first, you must call the corresponding function in the `ml` module to traing the model.
