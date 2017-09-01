@@ -122,7 +122,6 @@ normalise_inputs(paths_per_reading, cache=None, exclude_poi=False)
 Sets up input normalisation for when using `manual_heuristics` with a regression ranker. If you want to use `manual_heuristics` in your ranking function, this function *must* be called first.
 
 ___
-___
 #### auxiliary & helper functions
 
 ##### rank_by
