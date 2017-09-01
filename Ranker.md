@@ -4,6 +4,51 @@ It contains a number of functions, each of which takes a list of visible pages (
 The scores given to pages *must* add up to 1, meaning they can represent the probabilities of choosing each page (if given to `dc.rand`).
 
 These functions are made to be given to `traverser.traverse`, though you could define your own (though it would need to have the same parameters).
+___
+#### using a ranker in a traversal
+When performing a simulated reading (or many) with `traverser.traverse`, simply set the `ranker` argument to your ranker of choice from this file.
+
+#### using a machine learning ranker
+The machine learning based rankers (`linreg`, `logreg` & `nn`) require an extra step: first, you must call the corresponding function in the `ml` module to traing the model.
+- ['ml.linreg'](https://github.com/charlie-wt/user-model/wiki/ML#linreg) for a 'linreg' ranker.
+- ['ml.logreg'](https://github.com/charlie-wt/user-model/wiki/ML#logreg) for a 'logreg' ranker.
+- ['ml.nn'](https://github.com/charlie-wt/user-model/wiki/ML#nn) for an 'nn' ranker.
+
+#### using manually created weights in a machine learning ranker
+There is a `manual_heuristics` variable in the `ranker` module, filled with manually tuned heuristic weights for use by the linear regression ranker `linreg`. However, you can change these values or create your own. The format is:
+
+```python
+manual_heuristics = {
+	'w': [
+    	1.0,		# weight of walk dist heuristic
+        2.0,		# weight of visits heuristic
+        4.4,		# weight of altitude heuristic
+        3.5,		# weight of points of interest heuristic
+        7.0,		# weight of mention heuristic
+        5.2,		# weight of walk dist ranking
+        5.6,		# weight of visits ranking
+        1.1,		# weight of altitude ranking
+        8.2,		# weight of points of interest ranking
+        3.6,		# weight of mention ranking
+    ],
+    'b': 0.3		# bias
+}
+```
+
+For a linear regression. For a logistic regression, turn each value into a length 2 array, with the first element being the weight of the heuristic towards whether to *not* choose the page, and the second element being the weight of the heuristic towards whether *to* choose the page.
+
+##### To use these in a ranker:
+
+First: call `normalise_inputs(paths_per_reading, cache=None, exclude_poi=False)`.
+
+Then, set your `manual_heuristics` to be equal to...
+- `ranker.linreg_model` for a linear regression.
+- `ranker.logreg_model` for a logistic regression.
+- `ranker.net_model` for a neural network.
+
+Then just use your chosen ranker as normal.
+___
+#### Functions
 
 ##### rand
 ```python
@@ -54,22 +99,29 @@ Gives a higher score to pages with titles mentioned more by the title & text of 
 logreg(user, story, pages, cache=None)
 ```
 Uses a logistic regression model to give scores to pages, based on almost every heuristic and ranker.
-*Note:* In order to use this ranker, you must first run `ml.logreg` to train a logistic regression and assign the result to `ranker.reg`.
+*Note:* In order to use this ranker, you must first run `ml.logreg` to train a logistic regression.
 
 ##### linreg
 ```python
 linreg(user, story, pages, cache=None)
 ```
 Uses a linear regression model to give scores to pages, based on almost every heuristic and ranker.
-*Note:* In order to use this ranker, you must first run `ml.linreg` to train a linear regression and assign the result to `ranker.reg`.
+*Note:* In order to use this ranker, you must first run `ml.linreg` to train a linear regression.
 
 ##### nn
 ```python
 nn(user, story, pages, cache=None)
 ```
 Uses a neural network model to give scores to pages, based on almost every heuristic and ranker.
-*Note:* In order to use this ranker, you must first run `ml.nn` to train a neural network and assign the result to `ranker.net`.
+*Note:* In order to use this ranker, you must first run `ml.nn` to train a neural network.
 
+##### normalise inputs
+```python
+normalise_inputs(paths_per_reading, cache=None, exclude_poi=False)
+```
+Sets up input normalisation for when using `manual_heuristics` with a regression ranker. If you want to use `manual_heuristics` in your ranking function, this function *must* be called first.
+
+___
 ___
 #### auxiliary & helper functions
 
