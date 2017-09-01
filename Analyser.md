@@ -57,13 +57,23 @@ Uses a bunch of readings to determine the *branching factor* of a story; that is
 
 ##### filter readings
 ```python
-filter_readings(story, epr, max_metres_per_second=5, legacy=False, prnt=False)
+filter_readings(epr, speed_threshold=5, legacy=False, demo_mode=False, prnt=False)
 ```
-Takes in an `events_per_reading` dictionary (as returned by `importer.path_events_from_json`), tries to filter out any readings that are invalid or may be done in demo mode, and returns a `paths_per_reading` dictionary (as would be returned by `importer.path_pages_from_json`.
+Takes in an `events_per_reading` dictionary (as returned by `importer.path_events_from_json`), tries to filter out any readings that are invalid or may have been done/not done in demo mode, and returns a `paths_per_reading` dictionary (as would be returned by `importer.path_pages_from_json`.
 
-The `max_metres_per_second` defines the maximum walking speed willing to be taken as a real reading. `legacy` should be set to true if the readings were taken from a log in the old ('card'-based) format.
+The `speed_threshold` defines the maximum walking speed willing to be taken as a real reading, in metres per second.
+
+`legacy` should be set to true if the readings were taken from a log in the old ('card'-based) format.
+
+`demo_mode` decides whether to keep only real readings (if `False`), or whether to keep only demo mode readings (if `True`).
 
 It is recommended to use `importer.filtered_paths_from_json` instead of this to import and filter the readings in one step.
+
+##### readings by stories
+```python
+readings_by_stories(paths_per_reading, stories, prnt=False)
+```
+Takes a `paths_per_reading` dictionary (as output by `importer.path_pages_from_json` or `importer.filtered_paths_from_json`), and returns only those readings that were of one of the specified `stories` (a list of `Story` objects).
 
 ##### measure ranker
 ```python
