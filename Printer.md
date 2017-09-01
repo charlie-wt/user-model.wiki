@@ -95,6 +95,18 @@ Prints the entire contents of a heuristics cache.
 
 Used by `importer.cache_from_csv` and `importer.cache_from_json`.
 
+##### print filtered paths count
+```python
+print_filtered_paths_count(stories, ppr, demo_mode)
+```
+Prints a list of story names, and how many readings were found after putting them through `importer.filtered_paths_from_json`.
+
+##### print stories
+```python
+print_stories(stories)
+```
+Prints a list of story names.
+
 ___
 #### auxiliary & helper functions
 
