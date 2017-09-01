@@ -12,7 +12,7 @@ Do a simulated reading of the `Story` `story`.
 
 `n` is the number of traversals to perform. It defaults to 1 - one reading. This will output a `store` - a list of `Record`s describing the traversal. If `n` is greater than 1, a list of `store`s will be output.
 
-`cache` is a `cache` of heuristic values, allowing you to only have to calculate them once. It is recommended to use a cache, and keep it across the length of the program. If it is not set, a temporary internal one will be created for the duration of the `n` readings, then discarded.
+`cache` is a `Cache` of heuristic values, allowing you to only have to calculate them once. It is recommended to use a cache, and keep it across the length of the program. If it is not set, a temporary internal one will be created for the duration of the `n` readings, then discarded.
 
 `max_steps` defines the maximum number of steps between pages that can be done before the traversal stops. This prevents possible infinite loops, but setting it too low may prevent a legitimate reading of a long story from finishing.
 
