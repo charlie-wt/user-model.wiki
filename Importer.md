@@ -34,7 +34,7 @@ Returns a `paths_per_reading` dictionary from the specified file, but first atte
 ```python
 cache_from_csv(filename, prnt=False)
 ```
-Loads in a cache from a `.csv` file as exported by `exporter.cache_to_csv`. Useful for not having to calculate heuristics every time the program is run.
+Loads in a `Cache` from a `.csv` file as exported by `exporter.cache_to_csv`. Useful for not having to calculate heuristics every time the program is run.
 
 ##### cache from json
 ```python
